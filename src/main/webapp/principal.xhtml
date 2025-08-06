@@ -11,8 +11,36 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
     <h:head>
         <title>TODO supply a title</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <h:outputStylesheet library="css" name="styles.css" />
     </h:head>
     <h:body>
         <div>Pagina Principal del sistema</div>
+        <h:dataTable id="tblEmpleados" 
+                     headerClass="headerTable"
+                     rowClasses="rowTable rowTableLine"
+                     var="empleado" 
+                     value="#{principalController.empleados}">
+            <h:column>
+                <f:facet name="header">Nombre</f:facet>
+                <h:outputText value="#{empleado.nombre}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Primer apellido</f:facet>
+                <h:outputText value="#{empleado.primerApellido}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Segundo apellido</f:facet>
+                <h:outputText value="#{empleado.segundoApellido}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Puesto</f:facet>
+                <h:outputText value="#{empleado.puesto}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Estatus</f:facet>
+                <h:outputText value="HABILITADO" rendered="#{empleado.estatus}" />
+                <h:outputText value="INHABILITADO" rendered="#{!empleado.estatus}" />
+            </h:column>
+        </h:dataTable>
     </h:body>
 </html>
