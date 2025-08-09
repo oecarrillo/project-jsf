@@ -7,40 +7,70 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:f="http://java.sun.com/jsf/core"      
       xmlns:h="http://java.sun.com/jsf/html"
-      xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
+      xmlns:p="http://primefaces.org/ui">
+
     <h:head>
-        <title>TODO supply a title</title>
+        <title>Principal page</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <h:outputStylesheet library="css" name="styles.css" />
     </h:head>
     <h:body>
-        <div>Pagina Principal del sistema</div>
-        <h:dataTable id="tblEmpleados" 
-                     headerClass="headerTable"
-                     rowClasses="rowTable rowTableLine"
-                     var="empleado" 
-                     value="#{principalController.empleados}">
-            <h:column>
-                <f:facet name="header">Nombre</f:facet>
-                <h:outputText value="#{empleado.nombre}" />
-            </h:column>
-            <h:column>
-                <f:facet name="header">Primer apellido</f:facet>
-                <h:outputText value="#{empleado.primerApellido}" />
-            </h:column>
-            <h:column>
-                <f:facet name="header">Segundo apellido</f:facet>
-                <h:outputText value="#{empleado.segundoApellido}" />
-            </h:column>
-            <h:column>
-                <f:facet name="header">Puesto</f:facet>
-                <h:outputText value="#{empleado.puesto}" />
-            </h:column>
-            <h:column>
-                <f:facet name="header">Estatus</f:facet>
-                <h:outputText value="HABILITADO" rendered="#{empleado.estatus}" />
-                <h:outputText value="INHABILITADO" rendered="#{!empleado.estatus}" />
-            </h:column>
-        </h:dataTable>
+
+        <h:form id="frmGen">
+
+            <div class="flex justify-content-between">
+
+
+                <p:commandLink> 
+                    <p:graphicImage name="excel.png" library="images" width="24px"/>
+                    <p:dataExporter type="xls" target="tblEmpleados" fileName="EmpleadoData"/>
+                </p:commandLink>
+                <p:commandLink> 
+                    <p:graphicImage name="pdf.png" library="images" width="24px"/>
+                    <p:dataExporter type="pdf" target="tblEmpleados" fileName="EmpleadoData"/>
+                </p:commandLink>
+                <p:commandLink> 
+                    <p:graphicImage name="csv.png" library="images" width="24px"/>
+                    <p:dataExporter type="csv" target="tblEmpleados" fileName="EmpleadoData"/>
+                </p:commandLink>
+
+
+                <p:dataTable id="tblEmpleados" 
+                             var="empleado" 
+                             paginator="true"
+                             paginatorPosition="bottom"
+                             rows="10"
+                             rowsPerPageTemplate="5,10,15,30"
+                             value="#{principalController.empleados}"
+                             emptyMessage="No se encontraron registros"
+                             filteredValue="#{principalController.empleadosFiltrados}" >
+                    <p:column headerText="Nombre" 
+                              sortBy="#{empleado.nombre}"
+                              filterBy="#{empleado.nombre}" filterMatchMode="contains">
+                        <h:outputText value="#{empleado.nombre}" />
+                    </p:column>
+                    <p:column headerText="Primer apellido" 
+                              sortBy="#{empleado.primerApellido}"
+                              filterBy="#{empleado.primerApellido}" filterMatchMode="contains">
+                        <h:outputText value="#{empleado.primerApellido}" />
+                    </p:column>
+                    <p:column headerText="Segundo apellido" 
+                              sortBy="#{empleado.segundoApellido}"
+                              filterBy="#{empleado.segundoApellido}" filterMatchMode="contains">
+                        <h:outputText value="#{empleado.segundoApellido}" />
+                    </p:column>
+                    <p:column headerText="Puesto" 
+                              sortBy="#{empleado.puesto}"
+                              filterBy="#{empleado.puesto}" filterMatchMode="contains">
+                        <h:outputText value="#{empleado.puesto}" />
+                    </p:column >
+                    <p:column headerText="Estatus">
+                        <h:outputText value="HABILITADO" rendered="#{empleado.estatus}" />
+                        <h:outputText value="INHABILITADO" rendered="#{!empleado.estatus}" />
+                    </p:column>
+                </p:dataTable>
+            </div>
+
+        </h:form>
     </h:body>
 </html>

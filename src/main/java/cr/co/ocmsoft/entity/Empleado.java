@@ -4,11 +4,13 @@
  */
 package cr.co.ocmsoft.entity;
 
+import java.io.Serializable;
+
 /**
  *
  * @author ocarrillo
  */
-public class Empleado {
+public class Empleado implements Serializable {
     
     private String nombre;
     private String primerApellido;

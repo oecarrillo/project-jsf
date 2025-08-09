@@ -6,6 +6,7 @@ package cr.co.ocmsoft.controllers;
 
 import cr.co.ocmsoft.entity.Empleado;
 import cr.co.ocmsoft.services.EmpleadoService;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.PostConstruct;
@@ -19,11 +20,12 @@ import javax.faces.bean.ViewScoped;
 
 @ManagedBean
 @ViewScoped
-public class PrincipalController {
+public class PrincipalController implements Serializable {
     
     private EmpleadoService empleadoService = new EmpleadoService();
     private Empleado empleado;
     private List<Empleado> empleados;
+    private List<Empleado> empleadosFiltrados;
 
     public PrincipalController() {
     }
@@ -31,6 +33,7 @@ public class PrincipalController {
     @PostConstruct
     public void init() {
         consultarEmpleados();
+        empleadosFiltrados = new ArrayList<>();
     }
     
     public void consultarEmpleados(){
@@ -52,6 +55,15 @@ public class PrincipalController {
     public void setEmpleados(List<Empleado> empleados) {
         this.empleados = empleados;
     }
+
+    public List<Empleado> getEmpleadosFiltrados() {
+        return empleadosFiltrados;
+    }
+
+    public void setEmpleadosFiltrados(List<Empleado> empleadosFiltrados) {
+        this.empleadosFiltrados = empleadosFiltrados;
+    }
+    
     
     
 }

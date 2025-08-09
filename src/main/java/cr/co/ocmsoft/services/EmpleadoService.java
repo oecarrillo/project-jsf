@@ -5,6 +5,7 @@
 package cr.co.ocmsoft.services;
 
 import cr.co.ocmsoft.entity.Empleado;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +13,7 @@ import java.util.List;
  *
  * @author ocarrillo
  */
-public class EmpleadoService {
+public class EmpleadoService implements Serializable {
 
     public List<Empleado> consultarEmpleados() {
         List<Empleado> empleados = new ArrayList<>();
@@ -48,6 +49,15 @@ public class EmpleadoService {
         empleados.add(empleado);
         empleados.add(empleado1);
         empleados.add(empleado2);
+        empleados.add(empleado3);
+        empleados.add(empleado3);
+        empleados.add(empleado3);
+        empleados.add(empleado3);
+        empleados.add(empleado3);
+        empleados.add(empleado3);
+        empleados.add(empleado3);
+        empleados.add(empleado3);
+        empleados.add(empleado3);
         empleados.add(empleado3);
         
         return empleados;

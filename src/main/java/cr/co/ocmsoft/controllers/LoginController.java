@@ -5,6 +5,7 @@
 package cr.co.ocmsoft.controllers;
 
 import java.io.IOException;
+import java.io.Serializable;
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -17,7 +18,7 @@ import javax.faces.context.FacesContext;
  */
 @ManagedBean
 @ViewScoped
-public class LoginController {
+public class LoginController implements Serializable {
     private String usuario;
     private String password;
 
